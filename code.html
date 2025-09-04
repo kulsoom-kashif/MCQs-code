@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>MCQ Quiz</title>
+</head>
+<body>
+
+  <h2>Simple MCQ Quiz</h2>
+
+  <form id="quizForm">
+    <div>
+      <p>1. What is the capital of Pakistan?</p>
+      <label><input type="radio" name="q1" value="Islamabad"> islamabad</label><br>
+      <label><input type="radio" name="q1" value="Karachi"> karachi</label><br>
+      <label><input type="radio" name="q1" value="Lahore"> lahore</label><br>
+    </div>
+
+    <div>
+      <p>2. How many provinces are in pakistan?</p>
+      <label><input type="radio" name="q2" value="3"> 3</label><br>
+      <label><input type="radio" name="q2" value="5"> 5</label><br>
+      <label><input type="radio" name="q2" value="4"> 4</label><br>
+    </div>
+
+    <div>
+      <p>3. What is national language of pakistan?</p>
+      <label><input type="radio" name="q3" value="English"> english</label><br>
+      <label><input type="radio" name="q3" value="Hindi"> hindi</label><br>
+      <label><input type="radio" name="q3" value="Urdu"> urdu</label><br>
+    </div>
+
+    <br>
+    <button type="button" onclick="checkAnswers()">Submit</button>
+  </form>
+
+  <h3 id="result"></h3>
+
+  <script>
+    function checkAnswers() {
+      let score = 0;
+
+      const answers = {
+        q1: "islamabad",
+        q2: "5",
+        q3: "urdu"
+      };
+
+      const form = document.forms['quizForm'];
+
+      for (let question in answers) {
+        const selected = form[question].value;
+        if (selected === answers[question]) {
+          score++;
+        }
+      }
+
+      document.getElementById("result").innerText = `Your score is: ${score} / ${Object.keys(answers).length}`;
+    }
+  </script>
+
+</body>
+</html>
